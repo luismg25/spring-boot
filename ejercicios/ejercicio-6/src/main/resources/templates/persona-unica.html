@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>Datos de una Persona</h1>
+    <p>Nombre: <span th:text="${persona.nombre}"></span></p>
+    <p>Apellidos: <span th:text="${persona.apellidos}"></span></p>
+    <p>DNI: <span th:text="${persona.dni}"></span></p>
+    <p>Edad: <span th:text="${persona.getEdad()}"></span></p>
+</body>
+</html>

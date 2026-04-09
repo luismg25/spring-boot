@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .uv-bajo { color: green; }
+        .uv-medio { color: orange; }
+        .uv-alto { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Previsión Meteorológica</h1>
+    <table border="1">
+        <tr>
+            <th th:each="dia : ${semana}" th:text="${dia.fecha}"></th>
+        </tr>
+        <tr>
+            <td th:each="dia : ${semana}">
+                <img th:if="${dia.probabilidadPrecipitacion < 25}" src="https://www.aemet.es/imagenes/png/estado_cielo/11_g.png">
+                <img th:if="${dia.probabilidadPrecipitacion >= 25 && dia.probabilidadPrecipitacion < 50}" src="https://www.aemet.es/imagenes/png/estado_cielo/12_g.png">
+                <img th:if="${dia.probabilidadPrecipitacion >= 50 && dia.probabilidadPrecipitacion < 75}" src="https://www.aemet.es/imagenes/png/estado_cielo/14_g.png">
+                <img th:if="${dia.probabilidadPrecipitacion >= 75}" src="https://www.aemet.es/imagenes/png/estado_cielo/25_g.png">
+
+                <p>Lluvia: <span th:text="${dia.probabilidadPrecipitacion}"></span>%</p>
+                <p>Temp: <span th:text="${dia.tempMin}"></span>° / <span th:text="${dia.tempMax}"></span>°</p>
+
+                <p>UV: <span th:text="${dia.nivelUV}"
+                             th:class="${dia.nivelUV <= 1 ? 'uv-bajo' : (dia.nivelUV <= 3 ? 'uv-medio' : 'uv-alto')}"></span></p>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
